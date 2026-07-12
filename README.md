@@ -1,6 +1,6 @@
 # coding-tutor-skill
 
-A learning toolkit for AI coding agents. Turns Claude Code, Cursor, OpenCode, or any supported agent into a programming mentor that guides without doing the work for you.
+A learning toolkit for AI coding agents. Turns Claude Code, Cursor, OpenCode, Codex, or any supported agent into a programming mentor that guides without doing the work for you.
 
 ## Skills
 
@@ -32,6 +32,29 @@ Auto-detects your agent. Or specify one explicitly:
 npx coding-tutor-skill --skill tutor --agent claude-code
 npx coding-tutor-skill --skill tutor --agent cursor
 npx coding-tutor-skill --skill tutor --agent opencode
+npx coding-tutor-skill --skill tutor --agent codex
+```
+
+Install from a cloned repository:
+
+```bash
+git clone https://github.com/zeufack/coding-tutor.git
+cd coding-tutor
+node ./bin/install.js --skill tutor --agent codex
+```
+
+Use this local install path when testing repository changes or when you want to install without `npx`.
+
+For Codex, the installer writes the skill to:
+
+```text
+$CODEX_HOME/skills/<skill-name>/SKILL.md
+```
+
+If `CODEX_HOME` is not set, it falls back to:
+
+```text
+~/.codex/skills/<skill-name>/SKILL.md
 ```
 
 List available skills:
@@ -100,4 +123,5 @@ coding-tutor/
 | Claude Code | Supported |
 | Cursor | Supported |
 | OpenCode | Supported |
+| Codex | Supported |
 | Other | Use `--print` for manual install |
